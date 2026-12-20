@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>किसान कॉर्नर — किसान सेतु वर्मीकम्पोस्ट</title>
+  <link rel="manifest" href="/manifest.json?v=2">
+  <meta name="theme-color" content="#14532d">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#e4f2e1 0%,#eff7ed 100%);color:#163020;margin:0;padding:14px}
+    .wrap{max-width:860px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid #b7d4b3;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+    .btn{text-decoration:none;background:#237433;color:#fff;font-weight:700;padding:9px 14px;border-radius:10px}
+    .card{background:#fff;border:1.5px solid #b7d4b3;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(22,48,32,.05)}
+    h1,h2{margin:0 0 10px;color:#14532d}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+    label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+    input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;box-sizing:border-box}
+    .res{margin-top:12px;padding:12px;background:#f3f9f2;border-radius:12px;font-weight:700;color:#14532d}
+    ul{margin:6px 0 0 18px;line-height:1.6}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div style="font-size:12px;font-weight:800;color:#237433">किसान सेतु वर्मीकम्पोस्ट</div>
+        <strong>किसान कॉर्नर</strong>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a href="index.html" class="btn">होम</a>
+        <a href="partner.html" class="btn" style="background:#2d3d42">पार्टनर लॉगिन</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>खाद मात्रा कैलकुलेटर (40 kg बैग मानक)</h2>
+      <div class="grid">
+        <div>
+          <label>ज़मीन (एकड़ में)</label>
+          <input type="number" id="acres" value="1" min="0.1" step="0.1" />
+        </div>
+        <div>
+          <label>फ़सल का प्रकार</label>
+          <select id="crop">
+            <option value="2">सामान्य फ़सल (लगभग 2 बैग/एकड़)</option>
+            <option value="3">सब्ज़ी / मसाले (लगभग 3 बैग/एकड़)</option>
+            <option value="4">बागवानी / फल (लगभग 4 बैग/एकड़)</option>
+          </select>
+        </div>
+      </div>
+      <div id="calcOut" class="res"></div>
+    </div>
+
+    <div class="card">
+      <h2>बेहतर परिणाम के लिए सुझाव</h2>
+      <ul>
+        <li>बुवाई या रोपाई के समय मिट्टी में मिलाकर डालें; खड़ी फ़सल में जड़ों के पास हल्की गुड़ाई के साथ दें।</li>
+        <li>डालने के बाद हल्की नमी बनाए रखें ताकि सूक्ष्मजीव सक्रिय रहें।</li>
+        <li>ऑर्डर या बकाया हिसाब के लिए अपने नजदीकी किसान सेतु पार्टनर (संदीप / धीरज) से संपर्क करें।</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    const acresEl = document.getElementById("acres");
+    const cropEl = document.getElementById("crop");
+    const outEl = document.getElementById("calcOut");
+    function updateCalc() {
+      const a = Math.max(0, Number(acresEl.value) || 0);
+      const perAcre = Number(cropEl.value) || 2;
+      const bags = Math.ceil(a * perAcre);
+      outEl.textContent = `अनुमानित ज़रूरत: ${bags} बैग (${bags * 40} kg) — ${a} एकड़ के लिए`;
+    }
+    acresEl.oninput = updateCalc;
+    cropEl.onchange = updateCalc;
+    updateCalc();
+  </script>
+</body>
+</html>

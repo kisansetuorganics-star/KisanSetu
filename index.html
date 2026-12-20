@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>किसान सेतु — वर्मीकम्पोस्ट</title>
+  <link rel="manifest" href="/manifest.json?v=2">
+  <meta name="theme-color" content="#14532d">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg-top:#e8f4e4;--bg-mid:#dcecd7;--bg-bottom:#cfe3c8;--green-dark:#14532d;--green-mid:#237433;--soil-shade:#4a3f2b;--green-btn-top:#389e47;--green-btn-bottom:#237433;--partner-top:#36454b;--partner-bottom:#243136;--text-dark:#163020}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;min-height:100dvh;font-family:"Noto Sans Devanagari",system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.55) 0%,transparent 65%),linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 55%,var(--bg-bottom) 100%);color:var(--text-dark)}
+    .page{width:100%;min-height:100dvh;padding:10px;display:flex}
+    .screen{position:relative;isolation:isolate;flex:1;width:100%;min-height:calc(100dvh - 20px);border-radius:28px;padding:20px 14px 22px;background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(235,246,232,.35) 50%,rgba(206,226,198,.55) 100%);border:2.5px solid rgba(20,83,45,.55);box-shadow:inset 0 0 0 5px rgba(255,255,255,.55),inset 0 0 0 7px rgba(74,63,43,.28),inset 0 18px 34px rgba(20,83,45,.14),inset 0 -22px 38px rgba(74,63,43,.18),0 14px 34px rgba(20,83,45,.16);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:12px;overflow:hidden}
+    .screen::before{content:"";position:absolute;inset:10px;border-radius:20px;border:1px dashed rgba(20,83,45,.28);pointer-events:none}
+    .logo-wrap{position:relative;z-index:1;width:100%;max-width:390px;display:flex;justify-content:center;align-items:center;padding-top:2px}
+    .logo-img,.logo-canvas{width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(20,83,45,.12))}
+    .logo-canvas{display:none}
+    .badge-stage{position:relative;z-index:1;width:100%;flex:1;min-height:260px;display:flex;align-items:center;justify-content:center;padding:4px 0}
+    .badge-wrap{width:clamp(255px,80vw,375px);aspect-ratio:1/1;border-radius:50%;padding:8px;background:conic-gradient(from 140deg,var(--green-dark),var(--green-mid),var(--soil-shade),var(--green-mid),var(--green-dark));box-shadow:0 18px 36px rgba(20,83,45,.24),0 0 0 6px rgba(255,255,255,.52);display:flex;align-items:center;justify-content:center}
+    .badge-img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.92);display:block}
+    .actions{position:relative;z-index:1;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;padding-bottom:4px}
+    .btn{display:block;width:100%;text-decoration:none;color:#fff;font-size:1.12rem;font-weight:700;padding:15px 18px;border-radius:15px;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px rgba(20,83,45,.18)}
+    .btn-kisan{background:linear-gradient(180deg,var(--green-btn-top) 0%,var(--green-btn-bottom) 100%)}
+    .btn-partner{background:linear-gradient(180deg,var(--partner-top) 0%,var(--partner-bottom) 100%)}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="screen" aria-label="किसान सेतु मुख्य पेज">
+      <div class="logo-wrap">
+        <img id="logoSource" src="logo.png" alt="किसान सेतु लोगो" class="logo-img" />
+        <canvas id="logoCanvas" class="logo-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="badge-stage">
+        <div class="badge-wrap">
+          <img src="badge.png" alt="किसान सेतु बैज" class="badge-img" />
+        </div>
+      </div>
+      <div class="actions">
+        <a href="kisan.html" class="btn btn-kisan">किसान कॉर्नर</a>
+        <a href="partner.html" class="btn btn-partner">पार्टनर लॉगिन</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const img = document.getElementById("logoSource");
+      const canvas = document.getElementById("logoCanvas");
+      if (!img || !canvas) return;
+      img.addEventListener("load", () => {
+        try {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h) return;
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, w, h), data = imageData.data;
+          const bgR = data[0], bgG = data[1], bgB = data[2];
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const diffBg = Math.hypot(r - bgR, g - bgG, b - bgB);
+            const minCh = Math.min(r, g, b), sat = Math.max(r, g, b) - minCh;
+            if (diffBg < 32 && sat < 26 && minCh > 195) data[i + 3] = 0;
+            else if (diffBg < 55 && sat < 34 && minCh > 175) data[i + 3] = Math.round(data[i + 3] * 0.35);
+          }
+          ctx.putImageData(imageData, 0, 0);
+          img.style.display = "none";
+          canvas.style.display = "block";
+        } catch (_) {}
+      });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
