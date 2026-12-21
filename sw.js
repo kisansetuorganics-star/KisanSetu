@@ -1,4 +1,4 @@
-const CACHE_NAME = "kisan-setu-v9";
+const CACHE_NAME = "kisan-setu-v12";
 const ASSETS = [
   "./index.html",
   "./kisan.html",
